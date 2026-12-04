@@ -48,7 +48,7 @@ def main():
         tokens = load_tokens()
         token = tokens.get(ip)
         
-        print(json.dumps({"status": "debug", "message": f"Token loaded for {ip}: {token}"}), flush=True)
+        print(json.dumps({"status": "debug", "message": f"Saved token available for {ip}: {bool(token)}"}), flush=True)
 
         # If we found a working port before, prioritize it
         ports = [8002, 8001]
@@ -68,7 +68,7 @@ def main():
                 tv = SamsungTVWS(host=ip, port=port, token=token, name='DelovaHome', timeout=t_out)
                 tv.open()
                 
-                print(json.dumps({"status": "debug", "message": f"Connected. Current token: {tv.token}"}), flush=True)
+                print(json.dumps({"status": "debug", "message": "Connected."}), flush=True)
 
                 if tv.token:
                     if tv.token != token:
@@ -107,6 +107,21 @@ def main():
                 continue
 
             command = cmd_data.get('command')
+
+            if command == 'connect':
+                connect()
+                continue
+
+            if command == 'launch_app':
+                if not tv and not connect():
+                    print(json.dumps({"status": "failed", "reason": "connection_failed"}), flush=True)
+                    continue
+                try:
+                    tv.run_app(cmd_data['app_id'])
+                    print(json.dumps({"status": "sent"}), flush=True)
+                except Exception as e:
+                    print(json.dumps({"status": "failed", "reason": str(e)}), flush=True)
+                continue
             
             if command == 'key':
                 key = cmd_data.get('value')

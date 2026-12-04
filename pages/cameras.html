@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cameras - DelovaHome</title>
+    <title>Cameras - HomeLink</title>
     <link rel="stylesheet" href="../style/base.css">
     <link rel="stylesheet" href="../style/cameras.css">
     <script>/* Prevent white flash */(function(){var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.style.background='#0f172a';document.documentElement.style.color='#f8fafc';if(document.body)document.body.style.background='#0f172a';}else{document.documentElement.style.background='#f8fafc';document.documentElement.style.color='#1e293b';if(document.body)document.body.style.background='#f8fafc';}})();</script>
     <script>(function(){var theme=localStorage.getItem('theme');var href=(theme==='dark'?'../style/style-dark.css':'../style/style.css');var l=document.createElement('link');l.rel='stylesheet';l.id='theme-stylesheet';l.href=href;document.head.appendChild(l);})();</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="../script/jsmpeg.min.js"></script>
+    <script src="../script/homelink-boot.js"></script>
+    <link rel="stylesheet" href="../style/homelink.css">
 </head>
 <body>
     <div class="app-container">
@@ -17,9 +19,10 @@
              <!-- Navigation loaded here -->
         </nav>
         <main class="content-area">
-            <header class="page-header">
+            <header class="page-header hl-page-hero">
                 <div class="header-content">
                     <div>
+                        <span class="hl-eyebrow"><i class="fas fa-video"></i> HomeLink</span>
                         <h2>Cameras</h2>
                         <p>Live feeds & Recordings</p>
                     </div>

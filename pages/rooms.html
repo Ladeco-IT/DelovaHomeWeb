@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kamers - DelovaHome</title>
+  <title>Kamers - HomeLink</title>
   <link rel="stylesheet" href="../style/base.css">
     <script>/* Prevent white flash */(function(){var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.style.background='#0f172a';document.documentElement.style.color='#f8fafc';if(document.body)document.body.style.background='#0f172a';}else{document.documentElement.style.background='#f8fafc';document.documentElement.style.color='#1e293b';if(document.body)document.body.style.background='#f8fafc';}})();</script>
   <script>(function(){var theme=localStorage.getItem('theme');var href=(theme==='dark'?'../style/style-dark.css':'../style/style.css');var l=document.createElement('link');l.rel='stylesheet';l.id='theme-stylesheet';l.href=href;document.head.appendChild(l);})();</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../script/homelink-boot.js"></script>
+    <link rel="stylesheet" href="../style/homelink.css">
 </head>
 <body>
   <div class="app-container">
@@ -16,7 +18,8 @@
     </nav>
 
     <main class="content-area">
-      <header class="page-header">
+      <header class="page-header hl-page-hero">
+        <span class="hl-eyebrow"><i class="fas fa-door-open"></i> HomeLink</span>
         <h2 data-i18n="rooms">Kamers</h2>
         <p data-i18n="rooms_desc">Beheer je kamers en voeg apparaten toe aan kamers.</p>
       </header>
